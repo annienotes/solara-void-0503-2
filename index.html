@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOLARA VOID — Pitch Deck</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Noto+Serif+TC:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --void: #0a0a0f;
+    --deep: #12111a;
+    --surface: #1c1a2a;
+    --rose: #e85d8a;
+    --gold: #c9a96e;
+    --cream: #f0ead8;
+    --muted: #8a8099;
+    --text: #e8e4f0;
+  }
+
+  html, body {
+    width: 100%; height: 100%;
+    background: var(--void);
+    color: var(--text);
+    font-family: 'Cormorant Garamond', 'Noto Serif TC', serif;
+    overflow: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 12px; height: 12px;
+    background: var(--rose);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.3s, height 0.3s, opacity 0.3s;
+    mix-blend-mode: screen;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 40px; height: 40px;
+    border: 1px solid rgba(232,93,138,0.4);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.25s ease, left 0.15s ease, top 0.15s ease;
+  }
+
+  /* Slide Container */
+  #slides {
+    width: 100vw; height: 100vh;
+    position: relative;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 80px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s cubic-bezier(0.4,0,0.2,1);
+    overflow: hidden;
+  }
+  .slide.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  /* Noise texture overlay */
+  .slide::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 10;
+    opacity: 0.3;
+  }
+
+  /* Slide counter */
+  #counter {
+    position: fixed;
+    bottom: 32px;
+    right: 48px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    z-index: 100;
+    transition: opacity 0.5s;
+  }
+
+  /* Nav dots */
+  #dots {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 100;
+  }
+  .dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--muted);
+    transition: background 0.4s, transform 0.4s;
+    cursor: pointer;
+  }
+  .dot.active {
+    background: var(--rose);
+    transform: scale(1.6);
+  }
+
+  /* ESC hint */
+  #esc-hint {
+    position: fixed;
+    top: 24px;
+    right: 32px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: rgba(138,128,153,0.4);
+    z-index: 100;
+    font-family: 'Cormorant Garamond', serif;
+    text-transform: uppercase;
+  }
+
+  /* ===================== SLIDE STYLES ===================== */
+
+  /* ---- SLIDE 0: COVER ---- */
+  #s0 {
+    background: var(--void);
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 80px 100px;
+  }
+  #s0 .bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(232,93,138,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(232,93,138,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridPulse 8s ease-in-out infinite;
+  }
+  @keyframes gridPulse {
+    0%,100% { opacity: 0.5; } 50% { opacity: 1; }
+  }
+  #s0 .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    animation: orbFloat 12s ease-in-out infinite;
+  }
+  #s0 .orb1 {
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(232,93,138,0.15), transparent 70%);
+    top: -200px; right: -100px;
+  }
+  #s0 .orb2 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(201,169,110,0.1), transparent 70%);
+    bottom: -100px; left: 100px;
+    animation-delay: -4s;
+  }
+  @keyframes orbFloat {
+    0%,100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-30px) scale(1.05); }
+  }
+  #s0 .cover-label {
+    font-size: 12px;
+    letter-spacing: 6px;
+    color: var(--rose);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.3s forwards;
+  }
+  #s0 h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(56px, 8vw, 110px);
+    font-weight: 900;
+    line-height: 0.95;
+    color: var(--cream);
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.5s forwards;
+  }
+  #s0 h1 em {
+    color: var(--rose);
+    font-style: italic;
+  }
+  #s0 .cover-sub {
+    font-size: 18px;
+    color: var(--gold);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.7s forwards;
+  }
+  #s0 .cover-collab {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.9s forwards;
+  }
+  #s0 .brand-tag {
+    padding: 10px 22px;
+    border: 1px solid rgba(240,234,216,0.2);
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--cream);
+  }
+  #s0 .x-mark {
+    color: var(--muted);
+    font-size: 20px;
+  }
+  #s0 .slide-num-big {
+    position: absolute;
+    top: 60px; right: 80px;
+    font-family: 'Playfair Display', serif;
+    font-size: 200px;
+    font-weight: 900;
+    color: rgba(232,93,138,0.04);
+    line-height: 1;
+    user-select: none;
+  }
+
+  /* ---- SLIDE 1: CHALLENGE ---- */
+  #s1 {
+    background: var(--deep);
+    align-items: flex-start;
+    padding: 80px 100px;
+  }
+  #s1 .crisis-line {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--rose), transparent);
+    animation: scanline 3s ease-in-out infinite;
+  }
+  @keyframes scanline {
+    0%,100% { opacity: 0.4; } 50% { opacity: 1; }
+  }
+  .slide-tag {
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 40px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(232,93,138,0.2);
+    width: 100%;
+  }
+  .slide-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 5vw, 72px);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--cream);
+    margin-bottom: 48px;
+  }
+  .slide-heading em { color: var(--rose); font-style: italic; }
+  .slide-heading .gold { color: var(--gold); }
+
+  .challenge-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+    width: 100%;
+  }
+  .challenge-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    padding: 32px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .challenge-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--rose);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s ease;
+  }
+  .challenge-card:hover::before { transform: scaleX(1); }
+  .challenge-card .card-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: rgba(232,93,138,0.15);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .challenge-card h3 {
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+  .challenge-card p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: rgba(232,228,240,0.75);
+    font-weight: 300;
+  }
+
+  /* ---- SLIDE 2: OPPORTUNITY ---- */
+  #s2 {
+    background: var(--void);
+    padding: 80px 100px;
+    align-items: flex-start;
+  }
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    width: 100%;
+    margin-bottom: 48px;
+  }
+  .stat-card {
+    padding: 40px 32px;
+    background: rgba(201,169,110,0.05);
+    border: 1px solid rgba(201,169,110,0.15);
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-label {
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .stat-desc {
+    font-size: 14px;
+    color: rgba(232,228,240,0.6);
+    margin-top: 10px;
+    line-height: 1.5;
+  }
+  .opportunity-bar {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    height: 1px;
+    margin: 32px 0;
+  }
+  .trend-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .trend-tag {
+    padding: 8px 20px;
+    border: 1px solid rgba(232,93,138,0.3);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--rose);
+  }
+
+  /* ---- SLIDE 3: AUDIENCE ---- */
+  #s3 {
+    background: var(--surface);
+    padding: 80px 100px;
+    align-items: flex-start;
+  }
+  .persona-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    width: 100%;
+  }
+  .persona-card {
+    background: rgba(10,10,15,0.5);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 36px 32px;
+  }
+  .persona-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .persona-card .persona-age {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .pain-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .pain-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 15px;
+    color: rgba(232,228,240,0.75);
+    line-height: 1.5;
+  }
+  .pain-list li::before {
+    content: '▸';
+    color: var(--rose);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .validation-box {
+    margin-top: 40px;
+    padding: 28px 32px;
+    background: rgba(232,93,138,0.06);
+    border-left: 3px solid var(--rose);
+    width: 100%;
+  }
+  .validation-box h4 {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 14px;
+  }
+  .validation-box p {
+    font-size: 15px;
+    color: rgba(232,228,240,0.75);
+    line-height: 1.7;
+  }
+
+  /* ---- SLIDE 4: VISION ---- */
+  #s4 {
+    background: var(--void);
+    padding: 80px 100px;
+    align-items: center;
+    text-align: center;
+  }
+  #s4 .vision-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4.5vw, 64px);
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.3;
+    max-width: 900px;
+    position: relative;
+    margin-bottom: 40px;
+  }
+  #s4 .vision-quote::before {
+    content: '"';
+    font-size: 200px;
+    color: rgba(232,93,138,0.06);
+    position: absolute;
+    top: -60px; left: -40px;
+    font-family: 'Playfair Display', serif;
+    line-height: 1;
+  }
+  #s4 .vision-desc {
+    font-size: 18px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    max-width: 600px;
+    line-height: 1.8;
+    margin-bottom: 48px;
+  }
+  #s4 .collab-logos {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+  #s4 .logo-box {
+    padding: 16px 32px;
+    border: 1px solid rgba(240,234,216,0.15);
+    font-size: 14px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--cream);
+  }
+  #s4 .logo-box span { color: var(--rose); }
+  #s4 .plus { color: var(--gold); font-size: 28px; }
+
+  /* ---- SLIDE 5: MVP FEATURES ---- */
+  #s5 {
+    background: var(--deep);
+    padding: 60px 80px;
+    align-items: flex-start;
+  }
+  .feature-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+  }
+  .feature-table thead tr {
+    border-bottom: 1px solid rgba(201,169,110,0.3);
+  }
+  .feature-table th {
+    padding: 14px 20px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-align: left;
+    font-weight: 400;
+  }
+  .feature-table tbody tr {
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    transition: background 0.2s;
+  }
+  .feature-table tbody tr:hover {
+    background: rgba(232,93,138,0.04);
+  }
+  .feature-table td {
+    padding: 18px 20px;
+    font-size: 15px;
+    color: rgba(232,228,240,0.8);
+    line-height: 1.5;
+    vertical-align: top;
+  }
+  .feature-table .feat-name {
+    font-weight: 600;
+    color: var(--cream);
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+  }
+  .feat-zh { font-size: 12px; color: var(--muted); }
+  .tag-pill {
+    display: inline-block;
+    padding: 3px 12px;
+    background: rgba(232,93,138,0.15);
+    border: 1px solid rgba(232,93,138,0.3);
+    border-radius: 2px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--rose);
+    margin-right: 4px;
+  }
+
+  /* ---- SLIDE 6: PERCEPTUAL MAP ---- */
+  #s6 {
+    background: var(--void);
+    padding: 80px 100px;
+    align-items: flex-start;
+  }
+  .map-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    width: 100%;
+    align-items: center;
+  }
+  .perceptual-map {
+    width: 100%;
+    aspect-ratio: 1;
+    position: relative;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.02);
+  }
+  .axis-x {
+    position: absolute;
+    bottom: 50%; left: 0; right: 0;
+    height: 1px;
+    background: rgba(255,255,255,0.15);
+  }
+  .axis-y {
+    position: absolute;
+    left: 50%; top: 0; bottom: 0;
+    width: 1px;
+    background: rgba(255,255,255,0.15);
+  }
+  .axis-label {
+    position: absolute;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .brand-dot {
+    position: absolute;
+    transform: translate(-50%, 50%);
+    text-align: center;
+  }
+  .brand-dot .dot-circle {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    margin: 0 auto 6px;
+  }
+  .brand-dot .dot-name {
+    font-size: 11px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+  .map-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .map-legend h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--cream);
+    margin-bottom: 8px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 5px;
+  }
+  .legend-text strong {
+    display: block;
+    font-size: 14px;
+    color: var(--cream);
+    margin-bottom: 3px;
+    letter-spacing: 1px;
+  }
+  .legend-text span {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* ---- SLIDE 7: TEST & SUCCESS ---- */
+  #s7 {
+    background: var(--surface);
+    padding: 80px 100px;
+    align-items: flex-start;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    width: 100%;
+  }
+  .col-section h3 {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(201,169,110,0.2);
+  }
+  .step-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .step-list li {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: rgba(232,93,138,0.3);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 36px;
+  }
+  .step-content strong {
+    display: block;
+    font-size: 15px;
+    color: var(--cream);
+    margin-bottom: 4px;
+  }
+  .step-content p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .kpi-card {
+    background: rgba(10,10,15,0.5);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 24px 20px;
+  }
+  .kpi-card .kpi-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--rose);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .kpi-card .kpi-label {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ---- SLIDE 8: WORLD TOUR ---- */
+  #s8 {
+    background: var(--deep);
+    padding: 80px 100px;
+    align-items: flex-start;
+  }
+  .tour-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .tour-item {
+    display: grid;
+    grid-template-columns: 200px 1fr 200px;
+    align-items: center;
+    padding: 24px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    transition: background 0.2s;
+  }
+  .tour-item:hover {
+    background: rgba(201,169,110,0.04);
+    padding-left: 16px;
+    margin-left: -16px;
+  }
+  .tour-city {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--cream);
+  }
+  .tour-dates {
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--muted);
+  }
+  .tour-bar {
+    height: 2px;
+    background: linear-gradient(90deg, var(--rose), var(--gold));
+    margin: 0 24px;
+    opacity: 0.5;
+  }
+  .tour-status {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-align: right;
+  }
+  .status-past { color: var(--muted); }
+  .status-active { color: var(--rose); }
+  .status-upcoming { color: var(--gold); }
+
+  /* ---- SLIDE 9: CLOSING ---- */
+  #s9 {
+    background: var(--void);
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  #s9 .close-orb {
+    position: absolute;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle at center, rgba(232,93,138,0.12), rgba(201,169,110,0.06) 50%, transparent 70%);
+    filter: blur(40px);
+    animation: orbFloat 8s ease-in-out infinite;
+  }
+  #s9 .close-ring {
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    border: 1px solid rgba(232,93,138,0.1);
+    animation: ringPulse 4s ease-in-out infinite;
+  }
+  #s9 .close-ring2 {
+    width: 350px; height: 350px;
+    border-color: rgba(201,169,110,0.1);
+    animation-delay: -2s;
+  }
+  @keyframes ringPulse {
+    0%,100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.05); opacity: 1; }
+  }
+  #s9 h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 7vw, 96px);
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 1;
+    position: relative;
+    margin-bottom: 20px;
+  }
+  #s9 h2 em { color: var(--rose); font-style: italic; }
+  #s9 .close-sub {
+    font-size: 16px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    position: relative;
+    margin-bottom: 48px;
+  }
+  #s9 .close-cta {
+    display: inline-block;
+    padding: 18px 48px;
+    border: 1px solid var(--rose);
+    color: var(--rose);
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    position: relative;
+    transition: background 0.3s, color 0.3s;
+  }
+  #s9 .close-cta:hover {
+    background: var(--rose);
+    color: var(--void);
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .slide.active .slide-tag,
+  .slide.active .slide-heading,
+  .slide.active .challenge-grid,
+  .slide.active .stat-row,
+  .slide.active .persona-grid,
+  .slide.active .validation-box,
+  .slide.active .vision-quote,
+  .slide.active .vision-desc,
+  .slide.active .collab-logos,
+  .slide.active .feature-table,
+  .slide.active .map-container,
+  .slide.active .two-col,
+  .slide.active .tour-list,
+  .slide.active h2,
+  .slide.active .close-sub,
+  .slide.active .close-cta {
+    animation: fadeUp 0.7s ease forwards;
+  }
+  .slide.active .slide-heading { animation-delay: 0.15s; }
+  .slide.active .challenge-grid,
+  .slide.active .stat-row,
+  .slide.active .persona-grid,
+  .slide.active .feature-table,
+  .slide.active .map-container,
+  .slide.active .two-col,
+  .slide.active .tour-list { animation-delay: 0.3s; }
+  .slide.active .validation-box { animation-delay: 0.4s; }
+  .slide.active .collab-logos { animation-delay: 0.6s; }
+  .slide.active h2 { animation-delay: 0.2s; }
+  .slide.active .close-sub { animation-delay: 0.4s; }
+  .slide.active .close-cta { animation-delay: 0.6s; }
+
+  /* Progress bar */
+  #progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--rose), var(--gold));
+    transition: width 0.6s cubic-bezier(0.4,0,0.2,1);
+    z-index: 200;
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div id="progress"></div>
+<div id="esc-hint">ESC to exit fullscreen</div>
+<div id="counter">01 / 10</div>
+<div id="dots"></div>
+
+<div id="slides">
+
+  <!-- SLIDE 0: COVER -->
+  <div class="slide active" id="s0">
+    <div class="bg-grid"></div>
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="slide-num-big">00</div>
+    <div class="cover-label">Pitch Deck · 2025</div>
+    <h1>SOLARA<br><em>VOID</em></h1>
+    <div class="cover-sub">太陽黑洞實驗室</div>
+    <div class="cover-collab">
+      <div class="brand-tag">CIRQUE DU SOLEIL</div>
+      <div class="x-mark">×</div>
+      <div class="brand-tag">teamLab<span>★</span></div>
+    </div>
+  </div>
+
+  <!-- SLIDE 1: CHALLENGE -->
+  <div class="slide" id="s1">
+    <div class="crisis-line"></div>
+    <div class="slide-tag">01 — 業界的挑戰 · The Industry Challenge</div>
+    <div class="slide-heading">這個產業<br>正在<em>失去</em>觀眾</div>
+    <div class="challenge-grid">
+      <div class="challenge-card">
+        <div class="card-num">01</div>
+        <h3>危機是什麼</h3>
+        <p>傳統表演藝術是單向輸出。數位原生世代期待「參與感」——他們不想只是觀眾，他們要成為故事的一部分。</p>
+      </div>
+      <div class="challenge-card">
+        <div class="card-num">02</div>
+        <h3>為什麼值得解決</h3>
+        <p>體驗經濟正在爆發。消費者願意為「無法複製的記憶」付高溢價，而傳統演出無法提供這個。</p>
+      </div>
+      <div class="challenge-card">
+        <div class="card-num">03</div>
+        <h3>商業機會</h3>
+        <p>全球沉浸式體驗市場年增20%+。世界巡迴模式代表可複製、可授權的 IP，不是單一場館生意。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: OPPORTUNITY -->
+  <div class="slide" id="s2">
+    <div class="slide-tag">02 — 市場機會 · Market Opportunity</div>
+    <div class="slide-heading">數字說<span class="gold">一切</span></div>
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="stat-num">$30B</div>
+        <div class="stat-label">全球體驗娛樂市場</div>
+        <div class="stat-desc">沉浸式體驗為成長最快速的細分市場，年增超過 20%</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">78%</div>
+        <div class="stat-label">Z世代消費偏好</div>
+        <div class="stat-desc">相較於購買實體商品，Z 世代更傾向花錢在「值得記憶的體驗」上</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">6+</div>
+        <div class="stat-label">世界巡迴城市</div>
+        <div class="stat-desc">紐約、倫敦、首爾、東京、聖保羅、雪梨——可複製的全球 IP</div>
+      </div>
+    </div>
+    <div class="trend-tags">
+      <div class="trend-tag">體驗經濟</div>
+      <div class="trend-tag">沉浸式科技</div>
+      <div class="trend-tag">疫後報復消費</div>
+      <div class="trend-tag">社群打卡驅動</div>
+      <div class="trend-tag">藝術科技跨界</div>
+      <div class="trend-tag">世界巡迴 IP</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: AUDIENCE -->
+  <div class="slide" id="s3">
+    <div class="slide-tag">03 — 目標受眾 · Target Audience & Pain Points</div>
+    <div class="slide-heading">誰在<em>痛</em>？<br>他們要什麼？</div>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <h3>都市體驗型消費者</h3>
+        <div class="persona-age">25–40歲 · 白領 · 高消費力</div>
+        <ul class="pain-list">
+          <li>傳統演出「坐著看完就走」，沒有個人化記憶點</li>
+          <li>想要「我也是故事的一部分」的存在感</li>
+          <li>需要高社群分享價值（IG / 小紅書打卡動機）</li>
+          <li>願意為稀缺限定體驗支付溢價</li>
+        </ul>
+      </div>
+      <div class="persona-card">
+        <h3>文化品味親子家庭</h3>
+        <div class="persona-age">30–45歲 · 有小孩 · 重視教育體驗</div>
+        <ul class="pain-list">
+          <li>孩子在傳統表演中容易失去注意力</li>
+          <li>希望體驗兼顧藝術啟蒙與互動樂趣</li>
+          <li>尋找「全家共同創造」的回憶</li>
+          <li>科技結合藝術的跨界內容吸引力高</li>
+        </ul>
+      </div>
+    </div>
+    <div class="validation-box">
+      <h4>如何驗證這些痛點真實存在</h4>
+      <p>引用 teamLab 各地場館排隊數據與票房成績 · 引用 Cirque du Soleil 全球 50 年巡迴規模 · 消費者焦點訪談問卷：「你最近一次花錢買體驗是什麼？你願意再去嗎？」 · Google Trends「immersive experience」搜尋量成長曲線</p>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: VISION -->
+  <div class="slide" id="s4">
+    <div class="slide-tag">04 — 產品願景 · Product Vision</div>
+    <div class="vision-quote">
+      讓觀眾不只是觀眾——每個人進入 SOLARA VOID 都是演出的<em style="color:var(--rose)">共同創作者</em>
+    </div>
+    <div class="vision-desc">
+      太陽馬戲團的人體敘事張力，結合 teamLab 的科技沉浸魔力。<br>
+      這不是表演，這是你的故事。
+    </div>
+    <div class="collab-logos">
+      <div class="logo-box">CIRQUE DU SOLEIL<br><small style="letter-spacing:2px;color:var(--muted);font-size:10px">世界級表演藝術</small></div>
+      <div class="plus">+</div>
+      <div class="logo-box">teamLab<span>★</span><br><small style="letter-spacing:2px;color:var(--muted);font-size:10px">跨域藝術科技</small></div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: MVP -->
+  <div class="slide" id="s5">
+    <div class="slide-tag">05 — 最小可行產品 · MVP Features</div>
+    <div class="slide-heading" style="font-size:clamp(28px,3.5vw,48px);margin-bottom:24px">六大體驗裝置<br>對應六大<em>痛點</em></div>
+    <table class="feature-table">
+      <thead>
+        <tr>
+          <th>體驗裝置</th>
+          <th>核心體驗</th>
+          <th>解決的痛點</th>
+          <th>標籤</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="feat-name">Aerial Flight</div><div class="feat-zh">空中飛行</div></td>
+          <td>懸浮空中，從高空俯瞰舞台與觀眾</td>
+          <td>突破被動觀看，身體親身參與</td>
+          <td><span class="tag-pill">高體感</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Sync Stage</div><div class="feat-zh">共演舞台</div></td>
+          <td>你的動作影響舞台燈光與音效</td>
+          <td>「我也是故事一部分」的存在感</td>
+          <td><span class="tag-pill">互動</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Void Portal</div><div class="feat-zh">黑洞之門</div></td>
+          <td>穿越光與影的沉浸式通道</td>
+          <td>視覺震撼的社群打卡場景</td>
+          <td><span class="tag-pill">打卡</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Performer POV</div><div class="feat-zh">特技視角</div></td>
+          <td>穿戴裝備，以演員視角感受演出</td>
+          <td>個人化記憶，高分享誘因</td>
+          <td><span class="tag-pill">沉浸</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Balance Edge</div><div class="feat-zh">平衡之境</div></td>
+          <td>在懸空的平台上感受邊緣挑戰</td>
+          <td>稀缺刺激體驗，溢價付費意願</td>
+          <td><span class="tag-pill">冒險</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Gravity Fall</div><div class="feat-zh">墜落幻境</div></td>
+          <td>垂直墜落感搭配沉浸光影敘事</td>
+          <td>家庭與親子的共同創造回憶</td>
+          <td><span class="tag-pill">親子</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SLIDE 6: PERCEPTUAL MAP -->
+  <div class="slide" id="s6">
+    <div class="slide-tag">06 — 市場定位 · Competitive Positioning</div>
+    <div class="slide-heading" style="font-size:clamp(28px,3.5vw,48px);margin-bottom:32px">我們在<em>競爭地圖</em>上<br>佔據唯一的右上角</div>
+    <div class="map-container">
+      <div class="perceptual-map" id="percMap">
+        <div class="axis-x"></div>
+        <div class="axis-y"></div>
+        <!-- Axis labels -->
+        <div class="axis-label" style="bottom:48%;left:4px">被動</div>
+        <div class="axis-label" style="bottom:48%;right:4px">主動互動</div>
+        <div class="axis-label" style="top:4px;left:50%;transform:translateX(-50%)">藝術性</div>
+        <div class="axis-label" style="bottom:4px;left:50%;transform:translateX(-50%)">娛樂性</div>
+        <!-- Brand dots -->
+        <div class="brand-dot" style="left:25%;bottom:65%">
+          <div class="dot-circle" style="background:rgba(201,169,110,0.7)"></div>
+          <div class="dot-name" style="color:var(--gold);font-size:10px">Cirque du Soleil</div>
+        </div>
+        <div class="brand-dot" style="left:65%;bottom:55%">
+          <div class="dot-circle" style="background:rgba(100,180,220,0.7)"></div>
+          <div class="dot-name" style="color:rgba(100,180,220,0.9);font-size:10px">teamLab</div>
+        </div>
+        <div class="brand-dot" style="left:30%;bottom:30%">
+          <div class="dot-circle" style="background:rgba(138,128,153,0.7)"></div>
+          <div class="dot-name" style="color:var(--muted);font-size:10px">主題樂園</div>
+        </div>
+        <div class="brand-dot" style="left:70%;bottom:30%">
+          <div class="dot-circle" style="background:rgba(138,128,153,0.7)"></div>
+          <div class="dot-name" style="color:var(--muted);font-size:10px">VR體驗館</div>
+        </div>
+        <!-- SOLARA VOID - top right -->
+        <div class="brand-dot" style="left:80%;bottom:82%">
+          <div class="dot-circle" style="background:var(--rose);width:20px;height:20px;box-shadow:0 0 20px var(--rose)"></div>
+          <div class="dot-name" style="color:var(--rose);font-size:12px;font-weight:700">SOLARA VOID</div>
+        </div>
+      </div>
+      <div class="map-legend">
+        <h3>差異化<br>優勢</h3>
+        <div class="legend-item">
+          <div class="legend-dot" style="background:var(--rose);box-shadow:0 0 10px var(--rose)"></div>
+          <div class="legend-text">
+            <strong>SOLARA VOID</strong>
+            <span>唯一同時具備頂尖藝術性 × 深度主動互動的體驗</span>
+          </div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background:rgba(201,169,110,0.7)"></div>
+          <div class="legend-text">
+            <strong>Cirque du Soleil</strong>
+            <span>高藝術性，但觀眾仍是旁觀者</span>
+          </div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background:rgba(100,180,220,0.7)"></div>
+          <div class="legend-text">
+            <strong>teamLab</strong>
+            <span>有互動科技，但缺乏人體敘事張力</span>
+          </div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background:rgba(138,128,153,0.7)"></div>
+          <div class="legend-text">
+            <strong>其他競品</strong>
+            <span>主題樂園、VR館——娛樂有餘，藝術不足</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 7: TEST & KPI -->
+  <div class="slide" id="s7">
+    <div class="slide-tag">07 — 測試與成功指標 · Test & Success Metrics</div>
+    <div class="slide-heading" style="font-size:clamp(28px,3.5vw,48px);margin-bottom:32px">如何驗證 MVP<br>是否<em>成功</em></div>
+    <div class="two-col">
+      <div class="col-section">
+        <h3>如何測試市場反應</h3>
+        <ul class="step-list">
+          <li>
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <strong>Pop-up 先行</strong>
+              <p>在單一城市（台北 / 東京）先做限期快閃版本，控制成本，快速驗證</p>
+            </div>
+          </li>
+          <li>
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <strong>社群自然擴散</strong>
+              <p>追蹤 UGC 自發貼文量、標籤使用次數、分享誘因有效性</p>
+            </div>
+          </li>
+          <li>
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <strong>現場 NPS 問卷</strong>
+              <p>體驗後即時填寫，測量回訪意願與推薦意願</p>
+            </div>
+          </li>
+          <li>
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <strong>媒體自然報導</strong>
+              <p>計算 Earned Media 數量，驗證話題度與公關效益</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="col-section">
+        <h3>成功 KPI 定義</h3>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-val">≥90%</div>
+            <div class="kpi-label">首場90天票房達成率</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">≥50</div>
+            <div class="kpi-label">NPS 淨推薦值</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">10K+</div>
+            <div class="kpi-label">社群 UGC 自發貼文</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">30+</div>
+            <div class="kpi-label">媒體自然報導篇數</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 8: WORLD TOUR -->
+  <div class="slide" id="s8">
+    <div class="slide-tag">08 — 世界巡迴計畫 · World Tour</div>
+    <div class="slide-heading" style="font-size:clamp(28px,3.5vw,48px);margin-bottom:32px">全球<em>六城</em><br>可複製的 IP 商業模式</div>
+    <div class="tour-list">
+      <div class="tour-item">
+        <div><div class="tour-city">New York</div><div class="tour-dates">2025.02 — 2025.06</div></div>
+        <div class="tour-bar"></div>
+        <div class="tour-status status-past">已結束</div>
+      </div>
+      <div class="tour-item">
+        <div><div class="tour-city">São Paulo</div><div class="tour-dates">2025.06 — 2025.09</div></div>
+        <div class="tour-bar"></div>
+        <div class="tour-status status-active">▶ 進行中</div>
+      </div>
+      <div class="tour-item">
+        <div><div class="tour-city">London</div><div class="tour-dates">2025.06 — 2025.09</div></div>
+        <div class="tour-bar"></div>
+        <div class="tour-status status-active">▶ 進行中</div>
+      </div>
+      <div class="tour-item">
+        <div><div class="tour-city">Seoul</div><div class="tour-dates">2025.10 — 2026.01</div></div>
+        <div class="tour-bar"></div>
+        <div class="tour-status status-upcoming">即將到來</div>
+      </div>
+      <div class="tour-item">
+        <div><div class="tour-city">Tokyo</div><div class="tour-dates">2026.02 — 2026.05</div></div>
+        <div class="tour-bar"></div>
+        <div class="tour-status status-upcoming">即將到來</div>
+      </div>
+      <div class="tour-item">
+        <div><div class="tour-city">Sydney</div><div class="tour-dates">2026.05 — 2026.08</div></div>
+        <div class="tour-bar"></div>
+        <div class="tour-status status-upcoming">即將到來</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 9: CLOSING -->
+  <div class="slide" id="s9">
+    <div class="close-orb"></div>
+    <div class="close-ring"></div>
+    <div class="close-ring close-ring2"></div>
+    <div class="slide-tag" style="position:relative;width:auto;margin-bottom:32px">09 — READY TO ENTER THE VOID?</div>
+    <h2>STEP INTO<br>THE <em>VOID</em></h2>
+    <div class="close-sub">立即預約，開啟你的沉浸之旅</div>
+    <div class="close-cta">BOOK TICKETS · 立即購票</div>
+    <div style="position:absolute;bottom:60px;left:50%;transform:translateX(-50%);text-align:center;color:var(--muted);font-size:12px;letter-spacing:3px;text-transform:uppercase;">
+      SOLARA VOID · 太陽黑洞實驗室 · solaravoid.com
+    </div>
+  </div>
+
+</div><!-- /slides -->
+
+<script>
+  // ---- Fullscreen on load ----
+  window.addEventListener('load', () => {
+    const el = document.documentElement;
+    if (el.requestFullscreen) el.requestFullscreen();
+    else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+    else if (el.mozRequestFullScreen) el.mozRequestFullScreen();
+  });
+
+  // ---- Slide logic ----
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+
+  const counter = document.getElementById('counter');
+  const progress = document.getElementById('progress');
+  const dotsContainer = document.getElementById('dots');
+
+  // Build dots
+  slides.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.addEventListener('click', () => goTo(i));
+    dotsContainer.appendChild(d);
+  });
+
+  function goTo(n) {
+    slides[current].classList.remove('active');
+    current = ((n % total) + total) % total;
+    slides[current].classList.add('active');
+    // Update counter
+    counter.textContent = String(current + 1).padStart(2,'0') + ' / ' + String(total).padStart(2,'0');
+    // Update progress
+    progress.style.width = ((current + 1) / total * 100) + '%';
+    // Update dots
+    document.querySelectorAll('.dot').forEach((d, i) => {
+      d.classList.toggle('active', i === current);
+    });
+  }
+
+  function next() { goTo(current + 1); }
+  function prev() { goTo(current - 1); }
+
+  // Keyboard
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); next(); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); prev(); }
+    if (e.key === 'Escape') {
+      if (document.fullscreenElement) document.exitFullscreen();
+    }
+  });
+
+  // Mouse click — right click = prev, left click = next
+  document.addEventListener('contextmenu', e => {
+    e.preventDefault();
+    prev();
+  });
+  document.addEventListener('click', e => {
+    // Avoid clicking dots
+    if (e.target.classList.contains('dot')) return;
+    next();
+  });
+
+  // Touch swipe
+  let touchStartX = 0;
+  document.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; });
+  document.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 50) { dx < 0 ? next() : prev(); }
+  });
+
+  // ---- Custom cursor ----
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+
+  function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+
+  // Init progress
+  progress.style.width = (1 / total * 100) + '%';
+</script>
+</body>
+</html>
